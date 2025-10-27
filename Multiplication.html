@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Quiz (1-30)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 50px rgba(0, 255, 255, 0.2);
+            border: 2px solid #333;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #00ffff;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .question-area {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .question {
+            font-size: 3em;
+            margin-bottom: 30px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .input-area {
+            margin-bottom: 20px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.5em;
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            background: #1a1a1a;
+            color: #fff;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .btn-skip {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 2px solid #666;
+        }
+
+        .btn-skip:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #999;
+        }
+
+        .feedback {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            min-height: 40px;
+        }
+
+        .correct {
+            color: #00ff88;
+            animation: pulse 0.5s;
+        }
+
+        .incorrect {
+            color: #ff4444;
+            animation: shake 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #00ff88);
+            transition: width 0.3s;
+        }
+
+        .result-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .result-screen.active {
+            display: block;
+        }
+
+        .result-title {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #00ffff;
+        }
+
+        .result-stats {
+            background: rgba(0, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .result-stat {
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+
+        .btn-restart {
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+            color: #000;
+            margin-top: 20px;
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Multiplication Quiz</h1>
+        
+        <div id="quizScreen">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" id="currentQuestion">1</div>
+                    <div class="stat-label">Question</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="incorrectCount">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+            </div>
+
+            <div class="question-area">
+                <div class="question" id="question">? × ? = ?</div>
+                <div class="input-area">
+                    <input type="number" id="answerInput" placeholder="Your answer" autocomplete="off">
+                </div>
+                <button class="btn btn-submit" onclick="checkAnswer()">Submit Answer</button>
+                <button class="btn btn-skip" onclick="skipQuestion()">Skip</button>
+                <div class="feedback" id="feedback"></div>
+            </div>
+        </div>
+
+        <div class="result-screen" id="resultScreen">
+            <div class="result-title">🎉 Quiz Complete!</div>
+            <div class="result-stats">
+                <div class="result-stat">Total Questions: <span id="totalQuestions">0</span></div>
+                <div class="result-stat" style="color: #00ff88;">Correct: <span id="finalCorrect">0</span></div>
+                <div class="result-stat" style="color: #ff4444;">Incorrect: <span id="finalIncorrect">0</span></div>
+                <div class="result-stat">Score: <span id="finalScore">0</span>%</div>
+            </div>
+            <button class="btn btn-restart" onclick="restartQuiz()">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        let questions = [];
+        let currentIndex = 0;
+        let correct = 0;
+        let incorrect = 0;
+
+        // Generate all multiplication questions (1-30)
+        function generateQuestions() {
+            questions = [];
+            for (let i = 1; i <= 30; i++) {
+                for (let j = 1; j <= 10; j++) {
+                    questions.push({
+                        num1: i,
+                        num2: j,
+                        answer: i * j
+                    });
+                }
+            }
+            // Shuffle questions
+            questions.sort(() => Math.random() - 0.5);
+        }
+
+        // Display current question
+        function displayQuestion() {
+            if (currentIndex >= questions.length) {
+                showResults();
+                return;
+            }
+
+            const q = questions[currentIndex];
+            document.getElementById('question').textContent = `${q.num1} × ${q.num2} = ?`;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('answerInput').focus();
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('feedback').className = 'feedback';
+            
+            updateStats();
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('currentQuestion').textContent = currentIndex + 1;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('incorrectCount').textContent = incorrect;
+            
+            const progress = ((currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Check answer
+        function checkAnswer() {
+            const userAnswer = parseInt(document.getElementById('answerInput').value);
+            const correctAnswer = questions[currentIndex].answer;
+            const feedback = document.getElementById('feedback');
+
+            if (isNaN(userAnswer)) {
+                feedback.textContent = 'Please enter a number!';
+                feedback.className = 'feedback incorrect';
+                return;
+            }
+
+            if (userAnswer === correctAnswer) {
+                correct++;
+                feedback.textContent = '✓ Correct!';
+                feedback.className = 'feedback correct';
+            } else {
+                incorrect++;
+                feedback.textContent = `✗ Wrong! Correct answer: ${correctAnswer}`;
+                feedback.className = 'feedback incorrect';
+            }
+
+            setTimeout(() => {
+                currentIndex++;
+                displayQuestion();
+            }, 1500);
+        }
+
+        // Skip question
+        function skipQuestion() {
+            incorrect++;
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = `Skipped! Answer: ${questions[currentIndex].answer}`;
+            feedback.className = 'feedback incorrect';
+            
+            setTimeout(() => {
+                currentIndex++;
+                displayQuestion();
+            }, 1500);
+        }
+
+        // Show results
+        function showResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').classList.add('active');
+            
+            const total = questions.length;
+            const score = Math.round((correct / total) * 100);
+            
+            document.getElementById('totalQuestions').textContent = total;
+            document.getElementById('finalCorrect').textContent = correct;
+            document.getElementById('finalIncorrect').textContent = incorrect;
+            document.getElementById('finalScore').textContent = score;
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentIndex = 0;
+            correct = 0;
+            incorrect = 0;
+            
+            document.getElementById('quizScreen').style.display = 'block';
+            document.getElementById('resultScreen').classList.remove('active');
+            
+            generateQuestions();
+            displayQuestion();
+        }
+
+        // Enter key support
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('answerInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    checkAnswer();
+                }
+            });
+            
+            // Initialize quiz
+            generateQuestions();
+            displayQuestion();
+        });
+    </script>
+</body>
+</html>
